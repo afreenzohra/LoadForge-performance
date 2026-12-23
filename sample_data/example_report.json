@@ -1,0 +1,535 @@
+{
+  "id": "d2733cab1c08",
+  "application": "Demo API",
+  "application_type": "rest_api",
+  "target_url": "http://127.0.0.1:9000",
+  "profile": "load",
+  "status": "completed",
+  "created_at": "2026-12-23 09:29:09 UTC",
+  "started_at": "2026-12-23 09:29:09 UTC",
+  "finished_at": "2026-12-23 09:29:35 UTC",
+  "error_message": null,
+  "configuration": {
+    "app_name": "Demo API",
+    "target_url": "http://127.0.0.1:9000",
+    "app_type": "rest_api",
+    "method": "GET",
+    "headers": {},
+    "auth": {
+      "type": "none",
+      "token": ***,
+      "username": null,
+      "password": ***,
+      "header_name": "X-API-Key"
+    },
+    "body": null,
+    "endpoints": [
+      {
+        "name": "GET /health",
+        "method": "GET",
+        "path": "/health",
+        "headers": {},
+        "body": null,
+        "expected_status": null
+      },
+      {
+        "name": "GET /slow",
+        "method": "GET",
+        "path": "/slow",
+        "headers": {},
+        "body": null,
+        "expected_status": null
+      },
+      {
+        "name": "GET /flaky",
+        "method": "GET",
+        "path": "/flaky",
+        "headers": {},
+        "body": null,
+        "expected_status": null
+      },
+      {
+        "name": "POST /items",
+        "method": "POST",
+        "path": "/items",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": "{\"name\":\"x\"}",
+        "expected_status": 201
+      }
+    ],
+    "profile": "load",
+    "vus": 10,
+    "duration_s": 15,
+    "ramp_up_s": 5,
+    "think_time_s": 0.2,
+    "timeout_s": 30,
+    "thresholds": {
+      "p95_ms": 300.0,
+      "p99_ms": 600.0,
+      "avg_ms": null,
+      "error_rate_pct": 5.0,
+      "min_check_pass_pct": 95.0
+    },
+    "browser_mode": false,
+    "ws_messages": [],
+    "authorization_confirmed": false
+  },
+  "results": {
+    "summary": {
+      "avg_ms": 62.2,
+      "min_ms": 0.0,
+      "max_ms": 409.33,
+      "median_ms": 1.71,
+      "p90_ms": 278.52,
+      "p95_ms": 337.27,
+      "p99_ms": 392.92,
+      "latency_source": "http_req_duration",
+      "total_requests": 772,
+      "total_iterations": 193,
+      "duration_s": 24.6,
+      "rps": 31.44,
+      "failed_requests": 29,
+      "error_pct": 3.756,
+      "checks_pass_pct": 98.75,
+      "http_4xx": 0,
+      "http_5xx": 29,
+      "transport_errors": 0,
+      "data_sent_bytes": 71989,
+      "data_received_bytes": 125615,
+      "peak_vus": 10,
+      "avg_iteration_ms": 1059.05
+    },
+    "status_codes": {
+      "200": 550,
+      "201": 193,
+      "500": 29
+    },
+    "endpoints": [
+      {
+        "name": "GET /slow",
+        "method": "GET",
+        "requests": 193,
+        "avg_ms": 241.79,
+        "p95_ms": 389.96,
+        "p99_ms": 399.82,
+        "max_ms": 409.33,
+        "error_pct": 0.0,
+        "status_counts": {
+          "200": 193
+        }
+      },
+      {
+        "name": "POST /items",
+        "method": "POST",
+        "requests": 193,
+        "avg_ms": 2.61,
+        "p95_ms": 7.8,
+        "p99_ms": 22.48,
+        "max_ms": 46.4,
+        "error_pct": 0.0,
+        "status_counts": {
+          "201": 193
+        }
+      },
+      {
+        "name": "GET /health",
+        "method": "GET",
+        "requests": 193,
+        "avg_ms": 2.22,
+        "p95_ms": 7.37,
+        "p99_ms": 14.67,
+        "max_ms": 22.27,
+        "error_pct": 0.0,
+        "status_counts": {
+          "200": 193
+        }
+      },
+      {
+        "name": "GET /flaky",
+        "method": "GET",
+        "requests": 193,
+        "avg_ms": 2.2,
+        "p95_ms": 6.42,
+        "p99_ms": 22.16,
+        "max_ms": 26.15,
+        "error_pct": 15.03,
+        "status_counts": {
+          "200": 164,
+          "500": 29
+        }
+      }
+    ],
+    "timeseries": [
+      {
+        "t": 0,
+        "vus": 1,
+        "requests": 7,
+        "rps": 7.0,
+        "avg_ms": 47.02,
+        "p95_ms": 185.19,
+        "errors": 0,
+        "error_pct": 0.0
+      },
+      {
+        "t": 1,
+        "vus": 3,
+        "requests": 15,
+        "rps": 15.0,
+        "avg_ms": 50.32,
+        "p95_ms": 189.98,
+        "errors": 0,
+        "error_pct": 0.0
+      },
+      {
+        "t": 2,
+        "vus": 5,
+        "requests": 19,
+        "rps": 19.0,
+        "avg_ms": 68.24,
+        "p95_ms": 270.31,
+        "errors": 1,
+        "error_pct": 5.26
+      },
+      {
+        "t": 3,
+        "vus": 7,
+        "requests": 29,
+        "rps": 29.0,
+        "avg_ms": 65.62,
+        "p95_ms": 340.35,
+        "errors": 3,
+        "error_pct": 10.34
+      },
+      {
+        "t": 4,
+        "vus": 9,
+        "requests": 34,
+        "rps": 34.0,
+        "avg_ms": 72.92,
+        "p95_ms": 342.07,
+        "errors": 2,
+        "error_pct": 5.88
+      },
+      {
+        "t": 5,
+        "vus": 10,
+        "requests": 40,
+        "rps": 40.0,
+        "avg_ms": 40.61,
+        "p95_ms": 219.62,
+        "errors": 4,
+        "error_pct": 10.0
+      },
+      {
+        "t": 6,
+        "vus": 10,
+        "requests": 40,
+        "rps": 40.0,
+        "avg_ms": 72.65,
+        "p95_ms": 338.62,
+        "errors": 0,
+        "error_pct": 0.0
+      },
+      {
+        "t": 7,
+        "vus": 10,
+        "requests": 35,
+        "rps": 35.0,
+        "avg_ms": 78.01,
+        "p95_ms": 328.04,
+        "errors": 2,
+        "error_pct": 5.71
+      },
+      {
+        "t": 8,
+        "vus": 10,
+        "requests": 36,
+        "rps": 36.0,
+        "avg_ms": 63.32,
+        "p95_ms": 352.38,
+        "errors": 0,
+        "error_pct": 0.0
+      },
+      {
+        "t": 9,
+        "vus": 10,
+        "requests": 38,
+        "rps": 38.0,
+        "avg_ms": 71.01,
+        "p95_ms": 323.13,
+        "errors": 2,
+        "error_pct": 5.26
+      },
+      {
+        "t": 10,
+        "vus": 10,
+        "requests": 37,
+        "rps": 37.0,
+        "avg_ms": 60.64,
+        "p95_ms": 306.78,
+        "errors": 1,
+        "error_pct": 2.7
+      },
+      {
+        "t": 11,
+        "vus": 10,
+        "requests": 41,
+        "rps": 41.0,
+        "avg_ms": 53.66,
+        "p95_ms": 330.98,
+        "errors": 0,
+        "error_pct": 0.0
+      },
+      {
+        "t": 12,
+        "vus": 10,
+        "requests": 35,
+        "rps": 35.0,
+        "avg_ms": 67.65,
+        "p95_ms": 343.5,
+        "errors": 2,
+        "error_pct": 5.71
+      },
+      {
+        "t": 13,
+        "vus": 10,
+        "requests": 38,
+        "rps": 38.0,
+        "avg_ms": 61.77,
+        "p95_ms": 313.15,
+        "errors": 2,
+        "error_pct": 5.26
+      },
+      {
+        "t": 14,
+        "vus": 10,
+        "requests": 38,
+        "rps": 38.0,
+        "avg_ms": 50.39,
+        "p95_ms": 277.31,
+        "errors": 0,
+        "error_pct": 0.0
+      },
+      {
+        "t": 15,
+        "vus": 10,
+        "requests": 40,
+        "rps": 40.0,
+        "avg_ms": 60.51,
+        "p95_ms": 289.49,
+        "errors": 0,
+        "error_pct": 0.0
+      },
+      {
+        "t": 16,
+        "vus": 10,
+        "requests": 38,
+        "rps": 38.0,
+        "avg_ms": 59.14,
+        "p95_ms": 314.09,
+        "errors": 2,
+        "error_pct": 5.26
+      },
+      {
+        "t": 17,
+        "vus": 10,
+        "requests": 39,
+        "rps": 39.0,
+        "avg_ms": 45.75,
+        "p95_ms": 202.8,
+        "errors": 2,
+        "error_pct": 5.13
+      },
+      {
+        "t": 18,
+        "vus": 10,
+        "requests": 38,
+        "rps": 38.0,
+        "avg_ms": 71.17,
+        "p95_ms": 363.05,
+        "errors": 1,
+        "error_pct": 2.63
+      },
+      {
+        "t": 19,
+        "vus": 10,
+        "requests": 37,
+        "rps": 37.0,
+        "avg_ms": 71.53,
+        "p95_ms": 345.42,
+        "errors": 2,
+        "error_pct": 5.41
+      },
+      {
+        "t": 20,
+        "vus": 9,
+        "requests": 33,
+        "rps": 33.0,
+        "avg_ms": 66.76,
+        "p95_ms": 355.26,
+        "errors": 1,
+        "error_pct": 3.03
+      },
+      {
+        "t": 21,
+        "vus": 7,
+        "requests": 24,
+        "rps": 24.0,
+        "avg_ms": 62.12,
+        "p95_ms": 330.6,
+        "errors": 0,
+        "error_pct": 0.0
+      },
+      {
+        "t": 22,
+        "vus": 6,
+        "requests": 22,
+        "rps": 22.0,
+        "avg_ms": 72.28,
+        "p95_ms": 354.31,
+        "errors": 1,
+        "error_pct": 4.55
+      },
+      {
+        "t": 23,
+        "vus": 4,
+        "requests": 16,
+        "rps": 16.0,
+        "avg_ms": 53.16,
+        "p95_ms": 272.02,
+        "errors": 1,
+        "error_pct": 6.25
+      },
+      {
+        "t": 24,
+        "vus": 1,
+        "requests": 3,
+        "rps": 3.0,
+        "avg_ms": 2.99,
+        "p95_ms": 4.62,
+        "errors": 0,
+        "error_pct": 0.0
+      }
+    ],
+    "checks": [
+      {
+        "name": "no transport error",
+        "passes": 772,
+        "fails": 0,
+        "pass_pct": 100.0
+      },
+      {
+        "name": "response time acceptable",
+        "passes": 772,
+        "fails": 0,
+        "pass_pct": 100.0
+      },
+      {
+        "name": "status is OK",
+        "passes": 743,
+        "fails": 29,
+        "pass_pct": 96.24
+      }
+    ],
+    "thresholds": [
+      {
+        "name": "P95 latency",
+        "key": "p95_ms",
+        "observed": 337.27,
+        "limit": 300.0,
+        "operator": "<",
+        "unit": "ms",
+        "passed": false,
+        "note": ""
+      },
+      {
+        "name": "P99 latency",
+        "key": "p99_ms",
+        "observed": 392.92,
+        "limit": 600.0,
+        "operator": "<",
+        "unit": "ms",
+        "passed": true,
+        "note": ""
+      },
+      {
+        "name": "Error rate",
+        "key": "error_pct",
+        "observed": 3.756,
+        "limit": 5.0,
+        "operator": "<",
+        "unit": "%",
+        "passed": true,
+        "note": ""
+      },
+      {
+        "name": "Check pass rate",
+        "key": "checks_pass_pct",
+        "observed": 98.75,
+        "limit": 95.0,
+        "operator": ">=",
+        "unit": "%",
+        "passed": true,
+        "note": ""
+      }
+    ],
+    "thresholds_passed": false,
+    "findings": [
+      {
+        "severity": "high",
+        "type": "threshold_failed",
+        "title": "Threshold failed: P95 latency",
+        "detail": "P95 latency was 337.27ms but the threshold requires < 300.0ms.",
+        "evidence": {
+          "p95_ms": 337.27,
+          "limit": 300.0
+        }
+      },
+      {
+        "severity": "high",
+        "type": "http_5xx",
+        "title": "29 HTTP 5xx server errors",
+        "detail": "The server returned 5xx responses during the test.",
+        "evidence": {
+          "http_5xx": 29,
+          "total_requests": 772,
+          "by_endpoint": {
+            "GET /flaky": 29
+          }
+        }
+      },
+      {
+        "severity": "medium",
+        "type": "slow_endpoints",
+        "title": "1 slow endpoint(s) above the P95 threshold",
+        "detail": "GET /slow (P95 389.96 ms)",
+        "evidence": {
+          "GET /slow": 389.96
+        }
+      }
+    ],
+    "recommendations": [
+      {
+        "title": "Investigate server-side errors",
+        "evidence": {
+          "http_5xx": 29,
+          "total_requests": 772,
+          "by_endpoint": {
+            "GET /flaky": 29
+          }
+        },
+        "detail": "Check application and infrastructure logs for the time window of the test; 5xx under load commonly come from exhausted worker/DB pools, timeouts or unhandled exceptions."
+      },
+      {
+        "title": "Profile the slowest endpoints",
+        "evidence": {
+          "GET /slow": 389.96
+        },
+        "detail": "Start with the endpoints with the highest P95: look at database queries, N+1 patterns, caching and payload size."
+      }
+    ]
+  },
+  "ai_insights": null
+}
