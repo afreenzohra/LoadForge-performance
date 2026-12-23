@@ -1,0 +1,14 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "LoadForge Demo API", "version": "1.0.0", "description": "Local demo target used by the README."},
+  "servers": [{"url": "http://127.0.0.1:9000"}],
+  "paths": {
+    "/health": {"get": {"summary": "Health check", "responses": {"200": {"description": "OK"}}}},
+    "/slow": {"get": {"summary": "Endpoint with 80-400 ms latency", "responses": {"200": {"description": "OK"}}}},
+    "/flaky": {"get": {"summary": "Fails ~15% of the time with HTTP 500", "responses": {"200": {"description": "OK"}}}},
+    "/items": {
+      "get": {"summary": "List items", "responses": {"200": {"description": "OK"}}},
+      "post": {"summary": "Create item", "requestBody": {"content": {"application/json": {"schema": {"type": "object", "properties": {"name": {"type": "string", "example": "gadget"}, "qty": {"type": "integer", "example": 3}}}}}}, "responses": {"201": {"description": "Created"}}}
+    }
+  }
+}
