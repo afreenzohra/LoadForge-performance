@@ -1,0 +1,98 @@
+﻿# LoadForge report
+run_id,d2733cab1c08
+application,Demo API
+type,rest_api
+target_url,http://127.0.0.1:9000
+profile,load
+status,completed
+started,2026-12-23 09:29:09 UTC
+finished,2026-12-23 09:29:35 UTC
+virtual_users,10
+duration_s,15
+ramp_up_s,5
+think_time_s,0.2
+timeout_s,30
+
+## Summary metrics
+metric,value
+avg_ms,62.2
+min_ms,0.0
+max_ms,409.33
+median_ms,1.71
+p90_ms,278.52
+p95_ms,337.27
+p99_ms,392.92
+latency_source,http_req_duration
+total_requests,772
+total_iterations,193
+duration_s,24.6
+rps,31.44
+failed_requests,29
+error_pct,3.756
+checks_pass_pct,98.75
+http_4xx,0
+http_5xx,29
+transport_errors,0
+data_sent_bytes,71989
+data_received_bytes,125615
+peak_vus,10
+avg_iteration_ms,1059.05
+
+## Thresholds
+name,observed,operator,limit,unit,result
+P95 latency,337.27,<,300.0,ms,FAIL
+P99 latency,392.92,<,600.0,ms,PASS
+Error rate,3.756,<,5.0,%,PASS
+Check pass rate,98.75,>=,95.0,%,PASS
+
+## Endpoints
+name,method,requests,avg_ms,p95_ms,p99_ms,max_ms,error_pct
+GET /slow,GET,193,241.79,389.96,399.82,409.33,0.0
+POST /items,POST,193,2.61,7.8,22.48,46.4,0.0
+GET /health,GET,193,2.22,7.37,14.67,22.27,0.0
+GET /flaky,GET,193,2.2,6.42,22.16,26.15,15.03
+
+## Status codes
+status,count
+200,550
+201,193
+500,29
+
+## Findings
+severity,title,detail
+high,Threshold failed: P95 latency,P95 latency was 337.27ms but the threshold requires < 300.0ms.
+high,29 HTTP 5xx server errors,The server returned 5xx responses during the test.
+medium,1 slow endpoint(s) above the P95 threshold,GET /slow (P95 389.96 ms)
+
+## Recommendations
+title,detail
+Investigate server-side errors,"Check application and infrastructure logs for the time window of the test; 5xx under load commonly come from exhausted worker/DB pools, timeouts or unhandled exceptions."
+Profile the slowest endpoints,"Start with the endpoints with the highest P95: look at database queries, N+1 patterns, caching and payload size."
+
+## Time series
+t_s,vus,requests,rps,avg_ms,p95_ms,errors
+0,1,7,7.0,47.02,185.19,0
+1,3,15,15.0,50.32,189.98,0
+2,5,19,19.0,68.24,270.31,1
+3,7,29,29.0,65.62,340.35,3
+4,9,34,34.0,72.92,342.07,2
+5,10,40,40.0,40.61,219.62,4
+6,10,40,40.0,72.65,338.62,0
+7,10,35,35.0,78.01,328.04,2
+8,10,36,36.0,63.32,352.38,0
+9,10,38,38.0,71.01,323.13,2
+10,10,37,37.0,60.64,306.78,1
+11,10,41,41.0,53.66,330.98,0
+12,10,35,35.0,67.65,343.5,2
+13,10,38,38.0,61.77,313.15,2
+14,10,38,38.0,50.39,277.31,0
+15,10,40,40.0,60.51,289.49,0
+16,10,38,38.0,59.14,314.09,2
+17,10,39,39.0,45.75,202.8,2
+18,10,38,38.0,71.17,363.05,1
+19,10,37,37.0,71.53,345.42,2
+20,9,33,33.0,66.76,355.26,1
+21,7,24,24.0,62.12,330.6,0
+22,6,22,22.0,72.28,354.31,1
+23,4,16,16.0,53.16,272.02,1
+24,1,3,3.0,2.99,4.62,0
