@@ -1,0 +1,15 @@
+services:
+  loadforge:
+    build: .
+    ports: ["8000:8000"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # SSRF protection stays ON unless you set this to true in .env
+      ALLOW_PRIVATE_TARGETS: ${ALLOW_PRIVATE_TARGETS:-false}
+    volumes:
+      - loadforge-data:/data
+    restart: unless-stopped
+volumes:
+  loadforge-data:
